@@ -109,4 +109,19 @@ SPEC = {
             "id": "letter",
         },
     ],
+    "plans": [
+        {
+            "key": "personal",
+            "name": "Personal",
+            "price": "$5 per month",
+            "features": ["Unlimited local scans", "Exposure score", "Deletion letters"],
+        },
+        {
+            "key": "family",
+            "name": "Family",
+            "price": "$12 per month",
+            "features": ["Up to 6 people", "GDPR and CCPA letters"],
+        },
+        {"key": "lifetime", "name": "Lifetime", "price": "$79 one-time", "features": ["Personal plan forever"]},
+    ],
 }
