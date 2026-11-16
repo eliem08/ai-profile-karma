@@ -54,15 +54,18 @@ Buyers pick a plan on `/pricing`, pay on Stripe Checkout and see their API key o
 
 ## Pricing
 
-Every plan starts with a 14-day free trial. Prices in USD, billed monthly unless noted.
+Monthly plans start with a 14-day free trial. Prices in USD, billed monthly unless noted.
 
 | Plan | Price | Includes |
 |---|---|---|
 | **Personal** | $5 per month | Unlimited local scans; Exposure score; Deletion letters |
-| **Family** | $12 per month | Up to 6 people; Scan history; Reminder to re-check |
-| **Lifetime** | $79 one-time | Personal plan forever; All future letter templates |
+| **Family** | $12 per month | Up to 6 people; GDPR and CCPA letters |
+| **Lifetime** | $79 one-time | Personal plan forever |
 
 To start a trial or buy a plan, [request access](https://github.com/eliem08/ai-profile-karma/issues/new?title=AI%20Profile%20Karma%20trial&labels=sales).
+
+Plan note: every plan runs the same software, and every API key unlocks all of it. Seat, agent and volume
+limits are licence terms; the code does not enforce them. Support, SLA and done-for-you items are services.
 
 ## Licence
 
