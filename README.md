@@ -97,6 +97,29 @@ ai-profile-karma scan ~/Downloads/chatgpt-export/
 ai-profile-karma letter --vendor "ExampleAI Inc." --law gdpr --action delete --name "Jane Doe" --email jane@example.com
 ```
 
+## Send the request and track the deadline
+
+```bash
+ai-profile-karma request-send --vendor "ExampleAI Inc." --to privacy@example.com \
+    --name "Jane Doe" --email jane@example.com --law gdpr --action delete
+ai-profile-karma requests                       # every request, days left or overdue
+ai-profile-karma request-update R001 extended   # the company said it needs more time
+ai-profile-karma reminders                      # due this week or overdue, and what to do next
+```
+
+- **Sending:** `request-send` emails the letter through your mail account (`SMTP_HOST`, `SMTP_PORT`,
+  `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`) to the company's privacy address, which you supply. You are
+  copied, so you have proof of sending, and replies come to you. If the email fails, nothing is recorded.
+  `--record-only` tracks a letter you sent another way.
+- **Deadlines:**
+  - GDPR: one calendar month (Article 12(3)), extendable by two more months when the company says so.
+  - CCPA: 45 days, extendable once by 45 more.
+  - The day sent counts as day zero.
+- **Reminders:** `reminders` names the next step when a deadline passes: a complaint to the data protection
+  authority (GDPR) or the California Privacy Protection Agency or Attorney General (CCPA).
+- **Not legal advice:** it tracks dates; check the rules for your own case.
+- **Not yet tested live:** sending is tested with a stand-in mail server, not a real one.
+
 ## Roadmap
 
 - Browser extension that pulls exports for you from each assistant
