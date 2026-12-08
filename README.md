@@ -19,6 +19,7 @@ Customers receive a release archive with the wheel and the examples. Python 3.10
 pip install ai_profile_karma-0.1.0-py3-none-any.whl
 ai-profile-karma scan README.md
 ai-profile-karma letter --vendor "ExampleAI Inc." --law ccpa --action delete --name "Jane Doe" --email jane@example.com
+ai-profile-karma request-send --vendor "ExampleAI Inc." --to privacy@example.com --name "Jane Doe" --email jane@example.com --record-only --store requests.json
 ```
 
 ## Web app and API
@@ -33,7 +34,7 @@ docker build -t ai-profile-karma . && docker run -p 8000:8000 -e API_KEYS=sk_...
 
 Every API call needs `Authorization: Bearer <key>` once any key exists; a server on a public address refuses to start without one. Calls are rate-limited per key (60/min, `--rate`) and metered: `ai-profile-karma-web usage` prints calls per key for billing.
 
-Endpoints: `POST /api/scan`, `POST /api/letter`, plus `GET /healthz` and `GET /api/spec` (machine-readable field list).
+Endpoints: `POST /api/scan`, `POST /api/letter`, `POST /api/request-send`, `POST /api/requests`, `POST /api/request-update`, `POST /api/reminders`, plus `GET /healthz` and `GET /api/spec` (machine-readable field list).
 Files are sent as `{"name": ..., "content": ...}`, folders as `{"files": [...]}` or a base64 zip.
 
 ## Deploy and sell
